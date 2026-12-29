@@ -276,6 +276,7 @@ function selectPhrase(x,personal=false){s.personal=personal;s.text=x;go(0);if(cu
 function controls(){if(!full)return "";return current()<0?'':'<div class="row"><span id="time">'+clock(position)+'</span><input style="width:68%;accent-color:var(--ink)" id="seek" aria-label="Перемотка" type="range" min="0" max="179.9" step=".1" value="'+position+'" oninput="seek(this.value)"><span>3:00</span></div>'}
 function stop(){loading=false;if(blobURL){URL.revokeObjectURL(blobURL);blobURL=null}if(track){track.pause();track=null}position=0;token++;playing=false;}
 function removeNote(i){if(confirm('Удалить запись?')){s.notes.splice(i,1);go(2)}}
+let diaryDraft=""
 function go(i){stop();page=i;main.scrollTop=0;save();render()}
 function render(){
  document.onpaste=null
@@ -304,11 +305,12 @@ function render(){
  main.append(el)}
  }else if(page===2||page===5){
  const diary=page===2
- main.innerHTML='<h2>'+(diary?'Дневник':'Моя аффирмация')+'</h2><textarea maxlength="'+(diary?3000:180)+'" placeholder="'+(diary?'Что я хочу запомнить сегодня?':'Я…')+'"></textarea><button class="primary" id="add">Так и будет.</button>'
+ main.innerHTML=(diary?'<button onclick="go(4)">‹ Практики</button>':'')+'<h2>'+(diary?'Дневник':'Моя аффирмация')+'</h2><textarea maxlength="'+(diary?3000:180)+'" placeholder="'+(diary?'Что я хочу запомнить сегодня?':'Я…')+'"></textarea><button class="primary" id="add">Так и будет.</button>'
  if(!diary)main.innerHTML+='<p>Выбери фразу с голосом практики или напиши свою. Озвучены фразы из списка. Новый текст сохраняется без озвучки.</p><select aria-label="Готовая озвучка" onchange="$(\'textarea\').value=this.value"><option value="">Выбрать озвученную фразу</option>'+titles.map(t=>'<optgroup label="'+t+'">'+library[t].map(x=>'<option>'+esc(x)+'</option>').join('')+'</optgroup>').join('')+'</select>'
  if(diary)main.innerHTML+=s.notes.map((a,i)=>'<article class="box"><small>'+new Date(a.at).toLocaleString('ru')+'</small>'+esc(a.text)+'<br><button onclick="removeNote('+i+')">Удалить</button></article>').join('')
+ if(diary){const field=$('textarea');field.value=diaryDraft;field.oninput=()=>{diaryDraft=field.value}}
  $('#add').onclick=()=>{let x=$('textarea').value.trim();if(!x)return tell('Сначала введи текст')
- if(diary){s.notes.unshift({at:Date.now(),text:x});go(2)}else if(m.add(x)){s.personal=true;go(0)}}
+ if(diary){diaryDraft="";s.notes.unshift({at:Date.now(),text:x});go(2)}else if(m.add(x)){s.personal=true;go(0)}}
  }else if(page===3){
  main.innerHTML='<h2>Профиль</h2>'+speedMenu()
  for(const [label,k,options] of [['Оформление','theme',{system:'Как на устройстве',light:'Светлое',dark:'Тёмное'}],['Личные фразы · повторы','repeats',{1:'Один раз',3:'Три раза',5:'Пять раз',10:'Десять раз'}]]){
