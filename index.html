@@ -31,6 +31,14 @@ textarea{resize:vertical;min-height:110px}article{white-space:pre-wrap}small{dis
 #app[data-palette=sage],button.sage{--bg:#f4f6e8;--tone:#c0d7c6;--ink:#214d3d;--line:#38675133;--glass:#ffffffe0}
 #app[data-palette=night],button.night{--bg:#101933;--tone:#384474;--ink:#ebebff;--line:#d3d3ff40;--glass:#23295299;--shine:#c0caff;color-scheme:dark}
 button.box:is(.rose,.sage,.night){background:linear-gradient(115deg,var(--bg),var(--tone));color:var(--ink)}button.box.light{background:#fff3e8;color:#69051a}button.box.dark{background:#45001a;color:#ffe4bf}
+#heart[hidden],.upload [hidden]{display:none}
+.upload{text-align:center;border-style:dashed}
+.upload label,.editWish{cursor:pointer;display:block;padding:11px 15px;border-radius:16px;background:var(--line);font-weight:650}
+.upload #pic{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.upload:focus-within{outline:2px solid currentColor}
+.upload small{margin:12px auto 0}
+#preview{max-width:100%;max-height:210px;border-radius:14px;margin:12px auto 0}
+.editWish{width:100%}
 </style>
 <div id="app">
 <svg id="art" viewBox="0 0 400 800" preserveAspectRatio="none">
@@ -112,12 +120,49 @@ async function photo(file){
  return c.toDataURL('image/jpeg',.76)
  }finally{URL.revokeObjectURL(url)}
 }
-function practice(board){
+function practice(board,index=-1){
+ const original=board&&index>=0?s.wishes[index]:null
  const k=board?'wishes':'letters'
  main.innerHTML='<button onclick="go(4)">‹ Практики</button><h2>'+(board?'Карта желаний':'Письмо в будущее')+'</h2>'+
- (board?'<textarea maxlength="150" placeholder="Я встречаю весну в Киото…"></textarea><label>Фото по желанию<input id="pic" type="file" accept="image/*"></label>':'<label>Когда открыть<input id="date" class="box" type="date" min="'+day(1)+'" value="'+day(30)+'"></label><textarea maxlength="5000" placeholder="Привет, будущая я…"></textarea>')+
+ (board?'<textarea maxlength="150" placeholder="Я встречаю весну в Киото…"></textarea><div class="box upload"><label for="pic">Выбрать фото</label><input id="pic" type="file" accept="image/*"><small>Или вставь изображение через Ctrl+V / ⌘V</small><img id="preview" alt="Фото желания" hidden><button id="clearPic" hidden>Убрать фото</button></div>':'<label>Когда открыть<input id="date" class="box" type="date" min="'+day(1)+'" value="'+day(30)+'"></label><textarea maxlength="5000" placeholder="Привет, будущая я…"></textarea>')+
  '<button id="submit" class="primary">'+(board?'Добавить желание':'Запечатать письмо')+'</button><p>'+(board?'Фото и желания хранятся только в этом браузере.':'Письмо хранится здесь. Открой этот раздел в выбранный день. Скрытие до даты не шифрует текст.')+'</p><div id="list" class="'+(board?'grid':'')+'"></div>'
- s[k].forEach((a,i)=>{
+ const btn=$('#submit')
+ let image=original?.img||'',version=0
+ if(board){
+ const pic=$('#pic'),preview=$('#preview'),remove=$('#clearPic')
+ function show(){
+ preview.hidden=remove.hidden=!image
+ if(image)preview.src=image
+ else preview.removeAttribute('src')
+ }
+ async function load(file){
+ if(!file)return
+ const id=++version
+ btn.disabled=true
+ try{
+ const next=await photo(file)
+ if(id===version&&btn.isConnected){image=next;show()}
+ }catch{if(id===version&&btn.isConnected)tell('Не удалось открыть фото. Попробуй JPEG или PNG.')}
+ finally{if(id===version)btn.disabled=false}
+ }
+ remove.onclick=()=>{version++;image='';pic.value='';btn.disabled=false;show()}
+ pic.onchange=()=>{const f=pic.files[0];pic.value='';load(f)}
+ document.onpaste=e=>{
+ const item=Array.from(e.clipboardData?.items||[]).find(i=>i.kind==='file'&&i.type.startsWith('image/'))
+ if(!item)return
+ e.preventDefault();load(item.getAsFile())
+ }
+ show()
+ if(original){
+ $('h2').textContent='Редактировать желание'
+ $('textarea').value=original.text
+ btn.textContent='Сохранить изменения'
+ const cancel=document.createElement('button');cancel.textContent='Отмена';cancel.onclick=()=>go(6);btn.after(cancel)
+ $('#list').hidden=true
+ main.scrollTop=0
+ }
+ }
+ if(!original)s[k].forEach((a,i)=>{
  const el=document.createElement('article')
  el.className='box wish'
  const opened=board||day()>=a.date
@@ -126,24 +171,26 @@ function practice(board){
  body.textContent=board?a.text:(opened?'Открыто · ':'До ')+a.date.split('-').reverse().join('.')+(opened?'\n\n'+a.text:'')
  el.append(body)
  if(board){
+ const editButton=document.createElement('button')
+ editButton.textContent='Изменить';editButton.className='editWish'
+ editButton.onclick=()=>practice(true,i);el.append(editButton)
  const done=document.createElement('button');done.textContent=a.done?'✓ Сбылось':'Отметить исполненным'
  done.onclick=()=>{a.done=!a.done;go(6)};el.append(done)
  }
  const del=document.createElement('button');del.textContent='Удалить';del.onclick=()=>erase(k,i);el.append(del);$('#list').append(el)
  })
- const btn=$('#submit')
- btn.onclick=async()=>{
+ btn.onclick=()=>{
  const x=$('textarea').value.trim(),date=board?'':$('#date').value
  if(!x)return tell('Сначала введи текст')
  if(!board&&date<=day())return tell('Выбери будущую дату')
- btn.disabled=true
- try{
- const img=board?await photo($('#pic').files[0]):''
- if(!btn.isConnected)return
- s[k].unshift({text:x,date,img})
- try{localStorage.setItem(key,JSON.stringify(s))}catch{s[k].shift();return tell('Не удалось сохранить. Попробуй без фотографии.')}
+const entry={...original,text:x,date,img:image}
+ const next=s[k].slice()
+ if(original)next[index]=entry
+ else next.unshift(entry)
+ try{localStorage.setItem(key,JSON.stringify({...s,[k]:next}))}
+ catch{return tell('Не удалось сохранить. Освободи место или выбери другое фото.')}
+ s[k]=next
  go(page)
- }catch{tell('Не удалось прочитать фото. Выбери JPEG или PNG.')}finally{btn.disabled=false}
  }
 }
 function styles(){
@@ -231,6 +278,8 @@ function stop(){loading=false;if(blobURL){URL.revokeObjectURL(blobURL);blobURL=n
 function removeNote(i){if(confirm('Удалить запись?')){s.notes.splice(i,1);go(2)}}
 function go(i){stop();page=i;main.scrollTop=0;save();render()}
 function render(){
+ document.onpaste=null
+ $('#heart').hidden=page!==0
  theme()
  $('#heart').innerHTML=icon('M12 21L3 12C-3 4 7 0 12 6C17 0 27 4 21 12Z').replace('fill="none"',s.stars.includes(s.text)?'fill="currentColor"':'fill="none"')
  $('#heart').onclick=()=>{if(!full)return go(9);m.toggle();save();render();tell(s.stars.includes(s.text)?'Сохранено в Аудио → Избранное':'Удалено из избранного')}
