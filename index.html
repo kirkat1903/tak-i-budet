@@ -91,10 +91,10 @@ function hub(){
  main.innerHTML='<h2>Практики</h2>'+feature(6,'Карта желаний','Фотографии и цели')+feature(7,'Письмо в будущее','Откроется в выбранный день')+feature(2,'Дневник','Мысли и события дня')+feature(8,'Оформление','Три дополнительные палитры')
 }
 function locked(){
- main.innerHTML='<h2>так и будет. ✦</h2><section class="box"><h2>Premium</h2><p>Все пять аудиопрактик, личные карточки, избранное и дневник.</p><p>Карта желаний, письма в будущее и три дополнительных оформления.</p><strong>Планируемая цена · 249 ₽ в месяц</strong><p>Подписка пока не продаётся. Бесплатно доступны три фразы, чтение карточек и базовые темы.</p></section><button class="primary" onclick="go(1)">Слушать бесплатно</button>'
+ main.innerHTML='<h2>так и будет. ✦</h2><section class="box"><h2>Premium</h2><p><strong>Оформить подписку пока нельзя.</strong></p><p>В Premium войдут все пять аудиопрактик, личные карточки, избранное и дневник.</p><p>Карта желаний, письма в будущее и три дополнительных оформления.</p><strong>Планируемая цена · 249 ₽ в месяц</strong><p>Бесплатно можно читать все карточки, менять светлую и тёмную темы и слушать три отдельные фразы.</p></section><button class="primary" onclick="go(1)">К трём бесплатным фразам</button>'
 }
 function preview(){
- main.innerHTML='<h2>Три аффирмации</h2><p>Слушай сколько захочешь</p>'+samples.map((x,i)=>'<button class="box tile" onclick="selectPhrase(samples['+i+']);play()"><strong>'+titles[i]+'</strong><span>'+esc(x)+'</span><b>▶</b></button>').join('')+feature(9,'Все аудиопрактики','5 подборок по 3 минуты')
+ main.innerHTML='<h2>Бесплатные аффирмации</h2><p>Без подписки можно слушать только эти три фразы. Число повторов не ограничено.</p>'+samples.map((x,i)=>'<button class="box tile" onclick="selectPhrase(samples['+i+']);play()"><strong>'+titles[i]+'</strong><span>'+esc(x)+'</span><b>▶</b></button>').join('')+feature(9,'Все аудиопрактики','5 подборок по 3 минуты')
 }
 function samplePlay(){
  const i=samples.indexOf(s.text)
@@ -321,9 +321,9 @@ function render(){
  const input=el.querySelector('select');input.value=s[k];input.onchange=()=>{s[k]=k==='theme'?input.value:Number(input.value);save();theme()};main.append(el)}
  main.insertAdjacentHTML('beforeend','<p>Записи сохраняются на этом устройстве. Очистка данных удалит их.</p><p>В практиках звучит синтезированный женский голос. Дневник хранится без отдельного пароля. </p>')
  }
- if(page===3)main.insertAdjacentHTML('beforeend',full?'<p>Полный доступ · Автор</p>':feature(9,'Premium','Что входит в подписку'))
+ if(page===3)main.insertAdjacentHTML('beforeend',full?'<p>Полный доступ · Автор</p>':feature(9,'Premium','Что будет доступно'))
  if(page===0){
- if(!full&&!samples.includes(s.text))$('.player').outerHTML='<button class="box" onclick="go(9)">Озвучка · Premium</button>'
+ if(!full&&!samples.includes(s.text))$('.player').outerHTML='<button class="box" onclick="go(9)">Озвучка · Premium скоро</button>'
  bindCard()
  }
 }
