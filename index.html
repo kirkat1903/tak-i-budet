@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#69051a"><title>так и будет.</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' data:; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#69051a"><title>так и будет.</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#25131a;font:16px system-ui}
 #app{--bg:#fff3e8;--ink:#69051a;--line:#87092a22;--glass:#fff9;--shine:#fff;--tone:#f6dace;max-width:510px;margin:auto;background:radial-gradient(ellipse at 70% 43%,var(--bg) 25%,var(--tone));color:var(--ink);height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:max(16px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom))}
@@ -25,6 +25,12 @@ textarea{resize:vertical;min-height:110px}article{white-space:pre-wrap}small{dis
 #counter{font-size:14px;font-variant-numeric:tabular-nums;min-width:60px}
 .player{padding:9px 5px}
 @media(max-height:720px){.center{padding:12px;min-height:225px}.player{padding:4px}#play{width:44px;height:44px}header{font-size:22px}}
+
+.tile{text-align:left;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:21px 16px}.tile b{grid-area:1/2/3/3;font-size:13px}.tile span{font-size:14px;font-weight:400}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wish{min-width:0;padding:12px}.wish img{width:100%;border-radius:14px;display:block}.wish button{font-size:13px}.wish button:last-child{opacity:.73}#pic{display:block;width:100%;margin:12px 0 20px}
+#app[data-palette=rose],button.rose{--bg:#fff0f3;--tone:#edb4cc;--ink:#702544;--line:#ac3e642b;--glass:#fff7}
+#app[data-palette=sage],button.sage{--bg:#f4f6e8;--tone:#c0d7c6;--ink:#214d3d;--line:#38675133;--glass:#ffffffe0}
+#app[data-palette=night],button.night{--bg:#101933;--tone:#384474;--ink:#ebebff;--line:#d3d3ff40;--glass:#23295299;--shine:#c0caff;color-scheme:dark}
+button.box:is(.rose,.sage,.night){background:linear-gradient(115deg,var(--bg),var(--tone));color:var(--ink)}button.box.light{background:#fff3e8;color:#69051a}button.box.dark{background:#45001a;color:#ffe4bf}
 </style>
 <div id="app">
 <svg id="art" viewBox="0 0 400 800" preserveAspectRatio="none">
@@ -35,7 +41,7 @@ textarea{resize:vertical;min-height:110px}article{white-space:pre-wrap}small{dis
 <main></main><div role="status" id="msg"></div><nav></nav></div>
 <script>
 const library={"Уверенность":["Я доверяю себе и своим решениям.","Я могу начать, даже если волнуюсь.","Я замечаю, сколько уже умею.","Я говорю о том, что для меня важно.","Я даю себе время, чтобы понять, чего я хочу.","Я прислушиваюсь к себе, когда делаю выбор.","Мой голос звучит спокойно и уверенно.","Я могу сказать «нет» и остаться доброй.","Я позволяю себе менять мнение.","Я умею признавать ошибки и двигаться дальше.","Я помню, как много у меня уже получилось.","Я с интересом берусь за новое.","Я могу попросить о помощи, когда она мне нужна.","Я горжусь даже маленькими победами.","Сегодня я делаю один смелый шаг к своей мечте.","Я верю в себя. И я на своей стороне."],"Спокойствие":["Я разрешаю себе замедлиться.","Я спокойно вдыхаю и отпускаю напряжение.","У меня есть время подумать.","Сегодня я выбираю свой темп.","Я чувствую опору под ногами.","С каждым выдохом мои плечи становятся мягче.","Я могу отложить телефон и побыть в тишине.","Сейчас мне достаточно одного маленького шага.","Я отпускаю то, что мне неподвластно.","Я замечаю, как легко мне дышится.","Я могу сделать паузу, прежде чем ответить.","Я выбираю одно дело и уделяю ему внимание.","Я говорю с собой бережно.","Я позволяю мыслям приходить и уходить.","Я возвращаюсь к ощущению тепла в ладонях.","Я здесь. Я дышу. У меня есть время."],"Любовь":["Я принимаю заботу с радостью.","Я могу быть собой рядом с любимыми.","Я бережно отношусь к своим чувствам.","Я открыто говорю о своих желаниях.","Мне приятно, когда меня слушают внимательно.","Я замечаю любовь в простых поступках.","Я помню, как много значит тёплое слово.","Я могу первой сказать, что скучаю.","Я выбираю отношения, в которых есть взаимность.","Я умею слушать и слышать близких.","Я оставляю время и для себя.","Я спокойно говорю о том, что мне подходит.","Я достойна нежности и уважения.","Я позволяю близким узнавать меня настоящую.","Я с благодарностью вспоминаю наши счастливые моменты.","Я люблю и позволяю любить себя."],"Карьера":["Я ценю свой труд и своё время.","Я уверенно рассказываю о своём опыте.","Я учусь на каждом новом проекте.","Я замечаю возможности для роста.","Я знаю, какие задачи мне интересны.","Я могу задавать вопросы и уточнять детали.","Я замечаю свой вклад в общее дело.","Я спокойно обсуждаю условия работы.","Я горжусь тем, чему научилась за этот год.","Я могу разделить большую задачу на маленькие шаги.","Я принимаю похвалу за свою работу.","Я выбираю людей, у которых могу учиться.","Я умею находить разные пути к решению.","Я даю себе время освоиться в новом деле.","Я открыта предложениям, которые подходят мне.","Я строю карьеру, которой горжусь."],"Перед сном":["Я оставляю дела до завтра.","Мои плечи расслаблены, дыхание ровное.","Я благодарю себя за сегодняшний день.","Я позволяю себе отдохнуть.","Я чувствую, как подушка поддерживает голову.","Я расслабляю лоб и отпускаю напряжение в челюсти.","Мои руки спокойно лежат на одеяле.","Я замечаю приятную тяжесть в ногах.","Мне тепло и уютно.","Я вспоминаю один приятный момент этого дня.","Я могу вернуться к своим планам утром.","Сейчас я просто дышу.","Я позволяю глазам отдыхать.","Я укрываюсь теплее и устраиваюсь поудобнее.","Мои мысли становятся тише.","Я спокойно погружаюсь в сон."]}
-const recordings=["0.mp3","1.mp3","2.mp3","3.mp3","4.mp3"]
+const recordings=[]
 const base=Object.values(library).flat()
 function model(data={}){
  const s={text:base[0],theme:'system',stars:[],mine:[],notes:[],pin:null,rate:0.9,repeats:1,...data}
@@ -61,9 +67,96 @@ function tell(x){$('#msg').textContent=x;clearTimeout(timer);timer=setTimeout(()
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{warning='Не удалось сохранить данные';tell(warning)}}
 function icon(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'}
 const icons=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M9 17V5L21 2V14M9 17a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0','M4 3H20V21H4ZM8 8H16M8 12H13','M17 7a5 5 0 1 1-10 0a5 5 0 1 1 10 0M3 22a9 8 0 0 1 18 0']
-const names=['Главная','Аудио','Дневник','Профиль']
+const full=false
+const samples=[base[0],base[16],base[32]]
+const palettes={rose:'Розовый кварц',sage:'Шалфей',night:'Ночное небо'}
+s.letters??=[];s.wishes??=[]
+if(!full&&palettes[s.theme])s.theme='system'
+function day(offset=0){
+ const d=new Date();d.setDate(d.getDate()+offset)
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function feature(n,title,line){
+ return '<button class="box tile" onclick="go('+n+')"><strong>'+title+'</strong><span>'+line+'</span><b>'+(full?'›':'Premium')+'</b></button>'
+}
+function hub(){
+ main.innerHTML='<h2>Практики</h2>'+feature(6,'Карта желаний','Фотографии и цели')+feature(7,'Письмо в будущее','Откроется в выбранный день')+feature(2,'Дневник','Мысли и события дня')+feature(8,'Оформление','Три дополнительные палитры')
+}
+function locked(){
+ main.innerHTML='<h2>так и будет. ✦</h2><section class="box"><h2>Premium</h2><p>Все пять аудиопрактик, личные карточки, избранное и дневник.</p><p>Карта желаний, письма в будущее и три дополнительных оформления.</p><strong>Планируемая цена · 249 ₽ в месяц</strong><p>Подписка пока не продаётся. Бесплатно доступны три фразы, чтение карточек и базовые темы.</p></section><button class="primary" onclick="go(1)">Слушать бесплатно</button>'
+}
+function preview(){
+ main.innerHTML='<h2>Три аффирмации</h2><p>Слушай сколько захочешь</p>'+samples.map((x,i)=>'<button class="box tile" onclick="selectPhrase(samples['+i+']);play()"><strong>'+titles[i]+'</strong><span>'+esc(x)+'</span><b>▶</b></button>').join('')+feature(9,'Все аудиопрактики','5 подборок по 3 минуты')
+}
+function samplePlay(){
+ const i=samples.indexOf(s.text)
+ if(i<0){go(9);return}
+ if(!track){
+ const audio=track=new Audio('sample'+i+'.mp3')
+ audio.onended=()=>{if(track===audio){stop();render()}}
+ }
+ if(playing){track.pause();playing=false;render()}else resumeSolo()
+}
+function erase(k,i){
+ if(!confirm('Удалить без восстановления?'))return
+ s[k].splice(i,1);go(page)
+}
+async function photo(file){
+ if(!file)return ''
+ const url=URL.createObjectURL(file)
+ try{
+ const img=new Image();img.src=url;await img.decode()
+ const c=document.createElement('canvas'),scale=Math.min(1,600/Math.max(img.width,img.height))
+ c.width=img.width*scale;c.height=img.height*scale
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+ return c.toDataURL('image/jpeg',.76)
+ }finally{URL.revokeObjectURL(url)}
+}
+function practice(board){
+ const k=board?'wishes':'letters'
+ main.innerHTML='<button onclick="go(4)">‹ Практики</button><h2>'+(board?'Карта желаний':'Письмо в будущее')+'</h2>'+
+ (board?'<textarea maxlength="150" placeholder="Я встречаю весну в Киото…"></textarea><label>Фото по желанию<input id="pic" type="file" accept="image/*"></label>':'<label>Когда открыть<input id="date" class="box" type="date" min="'+day(1)+'" value="'+day(30)+'"></label><textarea maxlength="5000" placeholder="Привет, будущая я…"></textarea>')+
+ '<button id="submit" class="primary">'+(board?'Добавить желание':'Запечатать письмо')+'</button><p>'+(board?'Фото и желания хранятся только в этом браузере.':'Письмо хранится здесь. Открой этот раздел в выбранный день. Скрытие до даты не шифрует текст.')+'</p><div id="list" class="'+(board?'grid':'')+'"></div>'
+ s[k].forEach((a,i)=>{
+ const el=document.createElement('article')
+ el.className='box wish'
+ const opened=board||day()>=a.date
+ if(board&&a.img?.startsWith('data:image/jpeg;base64,')){const im=new Image();im.src=a.img;el.append(im)}
+ const body=document.createElement('p')
+ body.textContent=board?a.text:(opened?'Открыто · ':'До ')+a.date.split('-').reverse().join('.')+(opened?'\n\n'+a.text:'')
+ el.append(body)
+ if(board){
+ const done=document.createElement('button');done.textContent=a.done?'✓ Сбылось':'Отметить исполненным'
+ done.onclick=()=>{a.done=!a.done;go(6)};el.append(done)
+ }
+ const del=document.createElement('button');del.textContent='Удалить';del.onclick=()=>erase(k,i);el.append(del);$('#list').append(el)
+ })
+ const btn=$('#submit')
+ btn.onclick=async()=>{
+ const x=$('textarea').value.trim(),date=board?'':$('#date').value
+ if(!x)return tell('Сначала введи текст')
+ if(!board&&date<=day())return tell('Выбери будущую дату')
+ btn.disabled=true
+ try{
+ const img=board?await photo($('#pic').files[0]):''
+ if(!btn.isConnected)return
+ s[k].unshift({text:x,date,img})
+ try{localStorage.setItem(key,JSON.stringify(s))}catch{s[k].shift();return tell('Не удалось сохранить. Попробуй без фотографии.')}
+ go(page)
+ }catch{tell('Не удалось прочитать фото. Выбери JPEG или PNG.')}finally{btn.disabled=false}
+ }
+}
+function styles(){
+ main.innerHTML='<button onclick="go(4)">‹ Практики</button><h2>Оформление</h2>'
+ for(const [id,title] of Object.entries({light:'Сливки',dark:'Бордо',...palettes})){
+ let b=document.createElement('button');b.className='box '+id;b.textContent=title+(s.theme===id?' ✓':'')
+ b.onclick=()=>{s.theme=id;go(8)};main.append(b)
+ }
+}
+
+const names=['Главная','Аудио','Практики','Профиль']
 const media=matchMedia('(prefers-color-scheme:dark)')
-function theme(){$('#app').classList.toggle('dark',s.theme==='dark'||s.theme==='system'&&media.matches)}
+function theme(){$('#app').dataset.palette=s.theme;$('#app').classList.toggle('dark',s.theme==='dark'||s.theme==='system'&&media.matches)}
 media.onchange=theme
 let track=null,position=0
 const titles=Object.keys(library)
@@ -117,7 +210,7 @@ function sync(){
  $('#time').textContent=clock(position)
 }
 function seek(t){position=+t;if(track){track.currentTime=position;sync()}}
-function play(){
+function play(){if(!full)return samplePlay()
  const i=current()
  if(i<0)return solo()
  if(!track){
@@ -133,17 +226,22 @@ function play(){
 }
 function choose(i){s.personal=false;s.text=library[titles[(i+titles.length)%titles.length]][0];go(0)}
 function selectPhrase(x,personal=false){s.personal=personal;s.text=x;go(0);if(current()>=0){position=library[titles[current()]].indexOf(x)*10.4/.925;render()}}
-function controls(){return current()<0?'':'<div class="row"><span id="time">'+clock(position)+'</span><input style="width:68%;accent-color:var(--ink)" id="seek" aria-label="Перемотка" type="range" min="0" max="179.9" step=".1" value="'+position+'" oninput="seek(this.value)"><span>3:00</span></div>'}
+function controls(){if(!full)return "";return current()<0?'':'<div class="row"><span id="time">'+clock(position)+'</span><input style="width:68%;accent-color:var(--ink)" id="seek" aria-label="Перемотка" type="range" min="0" max="179.9" step=".1" value="'+position+'" oninput="seek(this.value)"><span>3:00</span></div>'}
 function stop(){loading=false;if(blobURL){URL.revokeObjectURL(blobURL);blobURL=null}if(track){track.pause();track=null}position=0;token++;playing=false;}
 function removeNote(i){if(confirm('Удалить запись?')){s.notes.splice(i,1);go(2)}}
 function go(i){stop();page=i;main.scrollTop=0;save();render()}
 function render(){
  theme()
  $('#heart').innerHTML=icon('M12 21L3 12C-3 4 7 0 12 6C17 0 27 4 21 12Z').replace('fill="none"',s.stars.includes(s.text)?'fill="currentColor"':'fill="none"')
- $('#heart').onclick=()=>{m.toggle();save();render();tell(s.stars.includes(s.text)?'Сохранено в Аудио → Избранное':'Удалено из избранного')}
- $('nav').innerHTML=names.map((x,i)=>'<button class="'+(page===i?'active':'')+'" onclick="go('+i+')">'+icon(icons[i])+x+'</button>').join('')
+ $('#heart').onclick=()=>{if(!full)return go(9);m.toggle();save();render();tell(s.stars.includes(s.text)?'Сохранено в Аудио → Избранное':'Удалено из избранного')}
+ $('nav').innerHTML=names.map((x,i)=>'<button class="'+((page===i||i===2&&[4,6,7,8].includes(page))?'active':'')+'" onclick="go('+(i===2?4:i)+')">'+icon(icons[i])+x+'</button>').join('')
  main.className=page===0?'home':''
  $('#art').style.opacity=page===0?1:.22
+ if(page===4)return hub()
+ if(page===9||(!full&&[2,5,6,7,8].includes(page)))return locked()
+ if(page===6||page===7)return practice(page===6)
+ if(page===8)return styles()
+ if(page===1&&!full)return preview()
  if(page===0){
  main.innerHTML='<div class="center" aria-label="Листай влево или вправо"><small>'+(titles[current()]||"Личная фраза" + (s.files?.includes(s.text)?" · аудио":match(s.text)?" · голос практики":" · текст"))+'</small><h1 aria-live="polite" class="'+(s.text.length>58?'long':'')+'">'+esc(s.text)+'</h1><div><button aria-label="Предыдущая" onclick="move(-1)">←</button><span id="counter">'+count()+'</span><button aria-label="Следующая" onclick="move(1)">→</button></div></div>'+
  '<div class="row player"><button class="primary" id="play" aria-label="'+(playing?(track?'Пауза':'Остановить'):'Прослушать')+'" onclick="play()">'+(playing?(track?'Ⅱ':'■'):'▶')+'</button><div class="wave '+(playing?'on':'')+'">'+Array.from({length:36},(_,i)=>'<i style="height:'+(10+80*Math.abs(Math.sin(i*1.7)*Math.sin(i*.09)))+'%;animation-delay:-'+i*41+'ms"></i>').join('')+'</div><button onclick="go(3)">'+(current()<0?s.repeats+'×':'☰')+'</button></div>'+controls()+speedMenu()
@@ -165,20 +263,26 @@ function render(){
  }else if(page===3){
  main.innerHTML='<h2>Профиль</h2>'+speedMenu()
  for(const [label,k,options] of [['Оформление','theme',{system:'Как на устройстве',light:'Светлое',dark:'Тёмное'}],['Личные фразы · повторы','repeats',{1:'Один раз',3:'Три раза',5:'Пять раз',10:'Десять раз'}]]){
+ if(!full&&k==='repeats')continue
+ if(k==='theme'&&full)Object.assign(options,palettes)
  let el=document.createElement('label')
  el.innerHTML=label+'<select>'+Object.entries(options).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select>'
  const input=el.querySelector('select');input.value=s[k];input.onchange=()=>{s[k]=k==='theme'?input.value:Number(input.value);save();theme()};main.append(el)}
  main.insertAdjacentHTML('beforeend','<p>Записи сохраняются на этом устройстве. Очистка данных удалит их.</p><p>В практиках звучит синтезированный женский голос. Дневник хранится без отдельного пароля. </p>')
  }
- if(page===0)bindCard()
+ if(page===3)main.insertAdjacentHTML('beforeend',full?'<p>Полный доступ · Автор</p>':feature(9,'Premium','Что входит в подписку'))
+ if(page===0){
+ if(!full&&!samples.includes(s.text))$('.player').outerHTML='<button class="box" onclick="go(9)">Озвучка · Premium</button>'
+ bindCard()
+ }
 }
 function deck(){return [...new Set([...base,...s.mine])]}
 function count(){return (deck().indexOf(s.text)+1)+' / '+deck().length}
 function move(i){
- const active=playing
+ const active=full&&playing
  m.move(i)
  selectPhrase(s.text,!base.includes(s.text))
- if(active&&match(s.text))play()
+ if(active&&(full?match(s.text):samples.includes(s.text)))play()
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
  $('.center').animate([{transform:'translateX('+i*60+'px)',opacity:.35},{transform:'none',opacity:1}],{duration:210})
 }
@@ -201,5 +305,3 @@ function bindCard(){
 document.addEventListener('keydown',e=>{if(page===0&&!e.target.closest('input,select,textarea')&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)})
 render();tell(warning);
 </script></html>
-
-
