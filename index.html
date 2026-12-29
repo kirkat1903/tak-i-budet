@@ -7,7 +7,7 @@
 header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header,nav,main{position:relative}header{font-weight:800;font-size:27px;letter-spacing:-1.3px;padding:0 6px}
 button,input,textarea,select{font:inherit;color:inherit;border:none;background:transparent}button{cursor:pointer;font-weight:600;min-height:44px}button:active{transform:scale(.97)}
 main{flex:1;overflow:auto;overflow-wrap:anywhere;padding:8px 0}main.home{display:flex;flex-direction:column}
-.center{margin:auto;text-align:center;padding:20px 6px}h1{font-size:clamp(30px,9vw,45px);letter-spacing:-.045em;line-height:1.12;text-wrap:balance}h1.long{font-size:24px}
+.center{margin:auto;text-align:center;padding:20px 6px}h1{font-size:clamp(30px,9vw,45px);letter-spacing:-.045em;line-height:1.12;text-wrap:balance}
 .box,nav,textarea,select{border:1px solid var(--line);border-radius:20px;background:var(--glass);padding:15px;width:100%;margin:6px 0;backdrop-filter:blur(16px)}
 nav{padding:7px 2px;margin:6px 0 0}nav button{flex:1;font-size:12px;padding:4px 0;opacity:.72}nav button.active{opacity:1;background:var(--line);border-radius:14px}nav svg{display:block;margin:0 auto 4px}
 .primary{background:var(--ink);color:var(--bg);border-radius:20px;padding:12px 18px}
@@ -19,7 +19,7 @@ textarea{resize:vertical;min-height:110px}article{white-space:pre-wrap}small{dis
 .center{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;width:98%;min-height:265px;flex:1;margin:10px auto 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:34px;background:linear-gradient(135deg,var(--glass),transparent 67%,var(--glass));box-shadow:0 10px 0 -5px var(--bg),0 11px 0 -5px var(--line),0 17px 0 -10px var(--tone),0 18px 0 -10px var(--line);padding:22px 14px 12px}
 .center small{font-weight:600;letter-spacing:.04em}
 .center h1{font-size:clamp(23px,min(7.6vw,4.2dvh),36px);margin:auto 0}
-.center h1.long{font-size:clamp(16px,2.4dvh,22px)}
+
 .center>div{display:flex;align-items:center;gap:14px}
 .center button{border:1px solid var(--line);border-radius:50%;width:44px;font-size:21px}
 #counter{font-size:14px;font-variant-numeric:tabular-nums;min-width:60px}
@@ -39,7 +39,10 @@ button.box:is(.rose,.sage,.night){background:linear-gradient(115deg,var(--bg),va
 .upload small{margin:12px auto 0}
 #preview{max-width:100%;max-height:210px;border-radius:14px;margin:12px auto 0}
 .editWish{width:100%}
-.center .topic{font-size:15px;cursor:pointer;width:auto;margin:0;padding:7px 16px;max-width:100%;font-weight:600}.center small{margin-bottom:0}#shelf button{flex-shrink:0}</style>
+.center .topic{font-size:15px;cursor:pointer;width:auto;margin:0;padding:7px 16px;max-width:100%;font-weight:600}.center small{margin-bottom:0}#shelf button{flex-shrink:0} .center h1{width:100%;padding:6px 0;overflow-wrap:anywhere;line-height:1.16;letter-spacing:-.032em;max-height:100%;overflow-y:auto;flex-shrink:1;min-height:0}
+.center>small,.center>div{flex:none}
+@media(max-width:849px){.center h1{font-size:clamp(20px,min(7.25vw,3.8dvh),34px)}}
+</style>
 <div id="app">
 <svg id="art" viewBox="0 0 400 800" preserveAspectRatio="none">
 <defs><linearGradient id="glass" x2="0.2" y2="1"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".75" stop-color="currentColor" stop-opacity=".12"/><stop offset=".94" style="stop-color:var(--shine)" stop-opacity=".75"/><stop offset="1" stop-color="currentColor" stop-opacity=".18"/></linearGradient>
@@ -295,7 +298,7 @@ function render(){
  if(page===8)return styles()
  if(page===1&&!full)return preview()
  if(page===0){
- main.innerHTML='<div class="center" aria-label="Листай влево или вправо"><small>'+(titles[current()]||"Личная фраза" + (s.files?.includes(s.text)?" · аудио":match(s.text)?" · голос практики":" · текст"))+'</small><h1 aria-live="polite" class="'+(s.text.length>58?'long':'')+'">'+esc(s.text)+'</h1><div><button aria-label="Предыдущая" onclick="move(-1)">←</button><span id="counter">'+count()+'</span><button aria-label="Следующая" onclick="move(1)">→</button></div></div>'+
+ main.innerHTML='<div class="center" aria-label="Листай влево или вправо"><small>'+(titles[current()]||"Личная фраза" + (s.files?.includes(s.text)?" · аудио":match(s.text)?" · голос практики":" · текст"))+'</small><h1 aria-live="polite">'+esc(s.text)+'</h1><div><button aria-label="Предыдущая" onclick="move(-1)">←</button><span id="counter">'+count()+'</span><button aria-label="Следующая" onclick="move(1)">→</button></div></div>'+
  '<div class="row player"><button class="primary" id="play" aria-label="'+(playing?(track?'Пауза':'Остановить'):'Прослушать')+'" onclick="play()">'+(playing?(track?'Ⅱ':'■'):'▶')+'</button><div class="wave '+(playing?'on':'')+'">'+Array.from({length:36},(_,i)=>'<i style="height:'+(10+80*Math.abs(Math.sin(i*1.7)*Math.sin(i*.09)))+'%;animation-delay:-'+i*41+'ms"></i>').join('')+'</div><button onclick="go(3)">'+(current()<0?s.repeats+'×':'☰')+'</button></div>'+controls()+speedMenu()
  }else if(page===1){
  const groups={'Избранное':s.stars,'Мои фразы':s.mine,...library}
