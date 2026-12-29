@@ -1,0 +1,205 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#69051a"><title>так и будет.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#25131a;font:16px system-ui}
+#app{--bg:#fff3e8;--ink:#69051a;--line:#87092a22;--glass:#fff9;--shine:#fff;--tone:#f6dace;max-width:510px;margin:auto;background:radial-gradient(ellipse at 70% 43%,var(--bg) 25%,var(--tone));color:var(--ink);height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:max(16px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom))}
+#app.dark{--bg:#2b000c;--ink:#ffe4bf;--line:#ffd49845;--glass:#500c2080;--shine:#ffc888;--tone:#600720;color-scheme:dark}
+#art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header,nav,main{position:relative}header{font-weight:800;font-size:27px;letter-spacing:-1.3px;padding:0 6px}
+button,input,textarea,select{font:inherit;color:inherit;border:none;background:transparent}button{cursor:pointer;font-weight:600;min-height:44px}button:active{transform:scale(.97)}
+main{flex:1;overflow:auto;overflow-wrap:anywhere;padding:8px 0}main.home{display:flex;flex-direction:column}
+.center{margin:auto;text-align:center;padding:20px 6px}h1{font-size:clamp(30px,9vw,45px);letter-spacing:-.045em;line-height:1.12;text-wrap:balance}h1.long{font-size:24px}
+.box,nav,textarea,select{border:1px solid var(--line);border-radius:20px;background:var(--glass);padding:15px;width:100%;margin:6px 0;backdrop-filter:blur(16px)}
+nav{padding:7px 2px;margin:6px 0 0}nav button{flex:1;font-size:12px;padding:4px 0;opacity:.72}nav button.active{opacity:1;background:var(--line);border-radius:14px}nav svg{display:block;margin:0 auto 4px}
+.primary{background:var(--ink);color:var(--bg);border-radius:20px;padding:12px 18px}
+#play{border-radius:50%;width:56px;height:56px;font-size:21px;padding:0}
+.wave{display:flex;align-items:center;justify-content:space-evenly;flex:1;height:52px}.wave i{background:currentColor;border-radius:4px;width:1.65%}.on i{animation:pulse .65s infinite alternate}@keyframes pulse{to{transform:scaleY(.25)}}@media(prefers-reduced-motion:reduce){.on i{animation:none}}
+.player{padding:14px 6px}summary{cursor:pointer;font-weight:bold}details button{text-align:left;width:100%;border-top:1px solid var(--line);margin-top:12px;padding:12px 0}
+textarea{resize:vertical;min-height:110px}article{white-space:pre-wrap}small{display:block;margin-bottom:8px}#msg{position:relative;text-align:center;font-size:14px}#msg:not(:empty){padding:8px}.preview{padding:36px 20px;text-align:center;font-size:23px;font-weight:bold}
+
+.center{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;width:98%;min-height:265px;flex:1;margin:10px auto 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:34px;background:linear-gradient(135deg,var(--glass),transparent 67%,var(--glass));box-shadow:0 10px 0 -5px var(--bg),0 11px 0 -5px var(--line),0 17px 0 -10px var(--tone),0 18px 0 -10px var(--line);padding:22px 14px 12px}
+.center small{font-weight:600;letter-spacing:.04em}
+.center h1{font-size:clamp(23px,min(7.6vw,4.2dvh),36px);margin:auto 0}
+.center h1.long{font-size:clamp(16px,2.4dvh,22px)}
+.center>div{display:flex;align-items:center;gap:14px}
+.center button{border:1px solid var(--line);border-radius:50%;width:44px;font-size:21px}
+#counter{font-size:14px;font-variant-numeric:tabular-nums;min-width:60px}
+.player{padding:9px 5px}
+@media(max-height:720px){.center{padding:12px;min-height:225px}.player{padding:4px}#play{width:44px;height:44px}header{font-size:22px}}
+</style>
+<div id="app">
+<svg id="art" viewBox="0 0 400 800" preserveAspectRatio="none">
+<defs><linearGradient id="glass" x2="0.2" y2="1"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".75" stop-color="currentColor" stop-opacity=".12"/><stop offset=".94" style="stop-color:var(--shine)" stop-opacity=".75"/><stop offset="1" stop-color="currentColor" stop-opacity=".18"/></linearGradient>
+<g id="arc"><path d="M-50 325C80 520 230 505 460 352Q360 471 196 479T-50 325" fill="url(#glass)"/><path d="M-50 325C80 520 230 505 460 352" fill="none" style="stroke:var(--shine)" opacity=".6"/></g></defs>
+<use href="#arc" transform="translate(-60 132) rotate(-7 200 400)"/><use href="#arc" transform="translate(0 120) scale(1.3 1)"/><use href="#arc" transform="translate(710 -145) rotate(60)"/></svg>
+<header>так и будет.<button id="heart" aria-label="Избранное"></button></header>
+<main></main><div role="status" id="msg"></div><nav></nav></div>
+<script>
+const library={"Уверенность":["Я доверяю себе и своим решениям.","Я могу начать, даже если волнуюсь.","Я замечаю, сколько уже умею.","Я говорю о том, что для меня важно.","Я даю себе время, чтобы понять, чего я хочу.","Я прислушиваюсь к себе, когда делаю выбор.","Мой голос звучит спокойно и уверенно.","Я могу сказать «нет» и остаться доброй.","Я позволяю себе менять мнение.","Я умею признавать ошибки и двигаться дальше.","Я помню, как много у меня уже получилось.","Я с интересом берусь за новое.","Я могу попросить о помощи, когда она мне нужна.","Я горжусь даже маленькими победами.","Сегодня я делаю один смелый шаг к своей мечте.","Я верю в себя. И я на своей стороне."],"Спокойствие":["Я разрешаю себе замедлиться.","Я спокойно вдыхаю и отпускаю напряжение.","У меня есть время подумать.","Сегодня я выбираю свой темп.","Я чувствую опору под ногами.","С каждым выдохом мои плечи становятся мягче.","Я могу отложить телефон и побыть в тишине.","Сейчас мне достаточно одного маленького шага.","Я отпускаю то, что мне неподвластно.","Я замечаю, как легко мне дышится.","Я могу сделать паузу, прежде чем ответить.","Я выбираю одно дело и уделяю ему внимание.","Я говорю с собой бережно.","Я позволяю мыслям приходить и уходить.","Я возвращаюсь к ощущению тепла в ладонях.","Я здесь. Я дышу. У меня есть время."],"Любовь":["Я принимаю заботу с радостью.","Я могу быть собой рядом с любимыми.","Я бережно отношусь к своим чувствам.","Я открыто говорю о своих желаниях.","Мне приятно, когда меня слушают внимательно.","Я замечаю любовь в простых поступках.","Я помню, как много значит тёплое слово.","Я могу первой сказать, что скучаю.","Я выбираю отношения, в которых есть взаимность.","Я умею слушать и слышать близких.","Я оставляю время и для себя.","Я спокойно говорю о том, что мне подходит.","Я достойна нежности и уважения.","Я позволяю близким узнавать меня настоящую.","Я с благодарностью вспоминаю наши счастливые моменты.","Я люблю и позволяю любить себя."],"Карьера":["Я ценю свой труд и своё время.","Я уверенно рассказываю о своём опыте.","Я учусь на каждом новом проекте.","Я замечаю возможности для роста.","Я знаю, какие задачи мне интересны.","Я могу задавать вопросы и уточнять детали.","Я замечаю свой вклад в общее дело.","Я спокойно обсуждаю условия работы.","Я горжусь тем, чему научилась за этот год.","Я могу разделить большую задачу на маленькие шаги.","Я принимаю похвалу за свою работу.","Я выбираю людей, у которых могу учиться.","Я умею находить разные пути к решению.","Я даю себе время освоиться в новом деле.","Я открыта предложениям, которые подходят мне.","Я строю карьеру, которой горжусь."],"Перед сном":["Я оставляю дела до завтра.","Мои плечи расслаблены, дыхание ровное.","Я благодарю себя за сегодняшний день.","Я позволяю себе отдохнуть.","Я чувствую, как подушка поддерживает голову.","Я расслабляю лоб и отпускаю напряжение в челюсти.","Мои руки спокойно лежат на одеяле.","Я замечаю приятную тяжесть в ногах.","Мне тепло и уютно.","Я вспоминаю один приятный момент этого дня.","Я могу вернуться к своим планам утром.","Сейчас я просто дышу.","Я позволяю глазам отдыхать.","Я укрываюсь теплее и устраиваюсь поудобнее.","Мои мысли становятся тише.","Я спокойно погружаюсь в сон."]}
+const recordings=["0.mp3","1.mp3","2.mp3","3.mp3","4.mp3"]
+const base=Object.values(library).flat()
+function model(data={}){
+ const s={text:base[0],theme:'system',stars:[],mine:[],notes:[],pin:null,rate:0.9,repeats:1,...data}
+ function toggle(){s.stars=s.stars.includes(s.text)?s.stars.filter(x=>x!==s.text):[s.text,...s.stars]}
+ function add(x){
+ x=x.trim()
+ if(!x||x.length>180)return false
+ if(!s.mine.includes(x))s.mine.unshift(x)
+ s.text=x
+ return true}
+ function move(step){
+ const all=[...new Set([...base,...s.mine])]
+ s.text=all[(all.indexOf(s.text)+step+all.length)%all.length]}
+ return {s,toggle,add,move,pin(){s.pin=s.text}}
+}
+const $=q=>document.querySelector(q), main=$('main'),key='tak-v1'
+let data={},warning=''
+try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{warning='Хранилище недоступно'}
+const m=model(data),s=m.s
+let page=0,token=0,playing=false,timer
+const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function tell(x){$('#msg').textContent=x;clearTimeout(timer);timer=setTimeout(()=>$('#msg').textContent=warning,3500)}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{warning='Не удалось сохранить данные';tell(warning)}}
+function icon(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'}
+const icons=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M9 17V5L21 2V14M9 17a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0','M4 3H20V21H4ZM8 8H16M8 12H13','M17 7a5 5 0 1 1-10 0a5 5 0 1 1 10 0M3 22a9 8 0 0 1 18 0']
+const names=['Главная','Аудио','Дневник','Профиль']
+const media=matchMedia('(prefers-color-scheme:dark)')
+function theme(){$('#app').classList.toggle('dark',s.theme==='dark'||s.theme==='system'&&media.matches)}
+media.onchange=theme
+let track=null,position=0
+const titles=Object.keys(library)
+const rates=[0.6,0.75,0.85,0.9,1,1.1,1.25,1.5,1.75,2]
+if(!rates.includes(s.speed))s.speed=1
+function adjustSpeed(v){
+ s.speed=Number(v);save()
+ if(track){track.preservesPitch=true;track.defaultPlaybackRate=s.speed;track.playbackRate=s.speed}
+ 
+}
+function speedMenu(){
+ return '<label class="row">Скорость<select aria-label="Скорость воспроизведения" style="width:auto;padding:9px 16px" onchange="adjustSpeed(this.value)">'+rates.map(v=>'<option value="'+v+'" '+(v===s.speed?'selected':'')+'>'+String(v).replace('.',',')+'×</option>').join('')+'</select></label>'
+}
+let personal=false,blobURL,loading=false
+function normalize(x){return x.toLowerCase().replace(/ё/g,'е').replace(/[.,!…?«»]/g,'').trim().replace(/\s+/g,' ')}
+function match(x){return base.find(y=>normalize(y)===normalize(x))}
+async function solo(){
+ if(loading)return
+ if(track){if(playing){track.pause();playing=false;render()}else resumeSolo();return}
+ const id=++token,x=s.text
+ let start=0,end=Infinity,src,left=s.repeats
+ const line=match(x)
+ if(!line)return tell('Личная фраза сохранена без озвучки. Текст остаётся на устройстве.')
+ const i=titles.findIndex(t=>library[t].includes(line))
+ start=library[titles[i]].indexOf(line)*10.4/.925;end=start+10.4/.925-.4;src=recordings[i]
+ const a=track=new Audio(src)
+ a.currentTime=start
+ function finish(){
+ if(id!==token||!playing)return
+ a.pause()
+ if(--left>0){a.currentTime=start;resumeSolo()}
+ else{stop();render()}
+ }
+ a.ontimeupdate=()=>{if(a.currentTime>=end)finish()}
+ a.onended=finish
+ resumeSolo()
+}
+function resumeSolo(){
+ const a=track
+ playing=true;adjustSpeed(s.speed);render()
+ a.play().catch(()=>{if(track===a){stop();render();tell('Не удалось воспроизвести запись')}})
+}
+function current(){return s.personal?-1: titles.findIndex(t=>library[t].includes(s.text))}
+function clock(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function sync(){
+ if(!track)return
+ position=track.currentTime
+ const x=library[titles[current()]][Math.min(15,Math.floor(position*.925/10.4))]
+ if(x!==s.text){s.text=x;save();$('h1').textContent=x;$('#counter').textContent=count();$('#heart svg').style.fill=s.stars.includes(x)?'currentColor':'none'}
+ $('#seek').value=position
+ $('#time').textContent=clock(position)
+}
+function seek(t){position=+t;if(track){track.currentTime=position;sync()}}
+function play(){
+ const i=current()
+ if(i<0)return solo()
+ if(!track){
+ const audio=track=new Audio(recordings[i])
+ audio.ontimeupdate=()=>{if(audio===track)sync()}
+ audio.onended=()=>{if(audio===track){s.text=library[titles[i]][0];go(0)}}
+ if(position)audio.currentTime=position
+ }
+ if(playing){track.pause();playing=false;render();return}
+ const a=track
+ adjustSpeed(s.speed);playing=true;render()
+ a.play().catch(()=>{if(track===a){playing=false;render();tell('Не удалось открыть аудио')}})
+}
+function choose(i){s.personal=false;s.text=library[titles[(i+titles.length)%titles.length]][0];go(0)}
+function selectPhrase(x,personal=false){s.personal=personal;s.text=x;go(0);if(current()>=0){position=library[titles[current()]].indexOf(x)*10.4/.925;render()}}
+function controls(){return current()<0?'':'<div class="row"><span id="time">'+clock(position)+'</span><input style="width:68%;accent-color:var(--ink)" id="seek" aria-label="Перемотка" type="range" min="0" max="179.9" step=".1" value="'+position+'" oninput="seek(this.value)"><span>3:00</span></div>'}
+function stop(){loading=false;if(blobURL){URL.revokeObjectURL(blobURL);blobURL=null}if(track){track.pause();track=null}position=0;token++;playing=false;}
+function removeNote(i){if(confirm('Удалить запись?')){s.notes.splice(i,1);go(2)}}
+function go(i){stop();page=i;main.scrollTop=0;save();render()}
+function render(){
+ theme()
+ $('#heart').innerHTML=icon('M12 21L3 12C-3 4 7 0 12 6C17 0 27 4 21 12Z').replace('fill="none"',s.stars.includes(s.text)?'fill="currentColor"':'fill="none"')
+ $('#heart').onclick=()=>{m.toggle();save();render();tell(s.stars.includes(s.text)?'Сохранено в Аудио → Избранное':'Удалено из избранного')}
+ $('nav').innerHTML=names.map((x,i)=>'<button class="'+(page===i?'active':'')+'" onclick="go('+i+')">'+icon(icons[i])+x+'</button>').join('')
+ main.className=page===0?'home':''
+ $('#art').style.opacity=page===0?1:.22
+ if(page===0){
+ main.innerHTML='<div class="center" aria-label="Листай влево или вправо"><small>'+(titles[current()]||"Личная фраза" + (s.files?.includes(s.text)?" · аудио":match(s.text)?" · голос практики":" · текст"))+'</small><h1 aria-live="polite" class="'+(s.text.length>58?'long':'')+'">'+esc(s.text)+'</h1><div><button aria-label="Предыдущая" onclick="move(-1)">←</button><span id="counter">'+count()+'</span><button aria-label="Следующая" onclick="move(1)">→</button></div></div>'+
+ '<div class="row player"><button class="primary" id="play" aria-label="'+(playing?(track?'Пауза':'Остановить'):'Прослушать')+'" onclick="play()">'+(playing?(track?'Ⅱ':'■'):'▶')+'</button><div class="wave '+(playing?'on':'')+'">'+Array.from({length:36},(_,i)=>'<i style="height:'+(10+80*Math.abs(Math.sin(i*1.7)*Math.sin(i*.09)))+'%;animation-delay:-'+i*41+'ms"></i>').join('')+'</div><button onclick="go(3)">'+(current()<0?s.repeats+'×':'☰')+'</button></div>'+controls()+speedMenu()
+ }else if(page===1){
+ const groups={'Избранное':s.stars,'Мои фразы':s.mine,...library}
+ main.innerHTML='<h2>Аудио</h2><button class="primary" onclick="go(5)">＋ Своя аффирмация</button><p>Практики · по 3 минуты</p>'+titles.map((t,i)=>'<button class="box row" onclick="choose('+i+');play()">'+t+'<span>▶ 3:00</span></button>').join("")+'<p>Отдельные фразы · начать с выбранного места</p>'
+ for(const [name,list] of Object.entries(groups)){
+ let el=document.createElement('details');el.className='box';el.innerHTML='<summary>'+name+' · '+list.length+'</summary>'
+ if(!list.length)el.innerHTML+='<p>Пока пусто</p>'
+ for(const x of list){let b=document.createElement('button');b.textContent=x;b.onclick=()=>{selectPhrase(x,name==="Мои фразы"||s.mine.includes(x))};el.append(b)}
+ main.append(el)}
+ }else if(page===2||page===5){
+ const diary=page===2
+ main.innerHTML='<h2>'+(diary?'Дневник':'Моя аффирмация')+'</h2><textarea maxlength="'+(diary?3000:180)+'" placeholder="'+(diary?'Что я хочу запомнить сегодня?':'Я…')+'"></textarea><button class="primary" id="add">Так и будет.</button>'
+ if(!diary)main.innerHTML+='<p>Выбери фразу с голосом практики или напиши свою. Озвучены фразы из списка. Новый текст сохраняется без озвучки.</p><select aria-label="Готовая озвучка" onchange="$(\'textarea\').value=this.value"><option value="">Выбрать озвученную фразу</option>'+titles.map(t=>'<optgroup label="'+t+'">'+library[t].map(x=>'<option>'+esc(x)+'</option>').join('')+'</optgroup>').join('')+'</select>'
+ if(diary)main.innerHTML+=s.notes.map((a,i)=>'<article class="box"><small>'+new Date(a.at).toLocaleString('ru')+'</small>'+esc(a.text)+'<br><button onclick="removeNote('+i+')">Удалить</button></article>').join('')
+ $('#add').onclick=()=>{let x=$('textarea').value.trim();if(!x)return tell('Сначала введи текст')
+ if(diary){s.notes.unshift({at:Date.now(),text:x});go(2)}else if(m.add(x)){s.personal=true;go(0)}}
+ }else if(page===3){
+ main.innerHTML='<h2>Профиль</h2>'+speedMenu()
+ for(const [label,k,options] of [['Оформление','theme',{system:'Как на устройстве',light:'Светлое',dark:'Тёмное'}],['Личные фразы · повторы','repeats',{1:'Один раз',3:'Три раза',5:'Пять раз',10:'Десять раз'}]]){
+ let el=document.createElement('label')
+ el.innerHTML=label+'<select>'+Object.entries(options).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select>'
+ const input=el.querySelector('select');input.value=s[k];input.onchange=()=>{s[k]=k==='theme'?input.value:Number(input.value);save();theme()};main.append(el)}
+ main.insertAdjacentHTML('beforeend','<p>Записи сохраняются на этом устройстве. Очистка данных удалит их.</p><p>В практиках звучит синтезированный женский голос. Дневник хранится без отдельного пароля. </p>')
+ }
+ if(page===0)bindCard()
+}
+function deck(){return [...new Set([...base,...s.mine])]}
+function count(){return (deck().indexOf(s.text)+1)+' / '+deck().length}
+function move(i){
+ const active=playing
+ m.move(i)
+ selectPhrase(s.text,!base.includes(s.text))
+ if(active&&match(s.text))play()
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ $('.center').animate([{transform:'translateX('+i*60+'px)',opacity:.35},{transform:'none',opacity:1}],{duration:210})
+}
+function bindCard(){
+ const c=$('.center')
+ let origin
+ c.onpointerdown=e=>{
+ if(!e.isPrimary||e.target.closest('button'))return
+ origin=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)
+ }
+ c.onpointermove=e=>{if(origin)c.style.transform='translateX('+Math.max(-110,Math.min(110,(e.clientX-origin[0])*.65))+'px)'}
+ c.onpointercancel=()=>{origin=null;c.style.transform=''}
+ c.onpointerup=e=>{
+ if(!origin)return
+ const x=e.clientX-origin[0],y=e.clientY-origin[1]
+ c.onpointercancel()
+ if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.3)move(x<0?1:-1)
+ }
+}
+document.addEventListener('keydown',e=>{if(page===0&&!e.target.closest('input,select,textarea')&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)})
+render();tell(warning);
+</script></html>
+
+
